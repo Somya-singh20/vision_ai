@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Vision - Smart Recognition</title>
+    <meta name="theme-color" content="#0f0f23">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- MediaPipe Hands -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <!-- Face-api.js for face detection and emotion recognition -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/face-api.js/0.22.2/face-api.min.js"></script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='48'%3E%F0%9F%91%81%EF%B8%8F%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="topbar">
+                <h1 class="logo">
+                    <span class="logo-icon">👁️AI Vision</span>  
+                </h1>
+                <div class="actions">
+                    <button id="themeToggle" class="action-btn" aria-label="Toggle theme">🌓</button>
+                    <a class="action-link" href="#" onclick="window.location.reload()">Reload</a>
+                </div>
+            </div>
+            <p class="tagline">Smart Face & Object Recognition</p>
+        </header>
+
+        <!-- Landing Page -->
+        <main class="main-content" id="landingPage">
+            <div class="hero-section">
+                <h2 class="hero-title">Experience the Future of Computer Vision</h2>
+                <p class="hero-description">
+                    Advanced AI-powered recognition technology at your fingertips. 
+                    Detect faces, recognize emotions, and identify objects in real-time.
+                </p>
+                
+                <div class="feature-buttons">
+                    <button class="feature-btn face-btn" id="faceRecognitionBtn">
+                        <div class="btn-icon">🎭</div>
+                        <div class="btn-content">
+                            <h3>Face Recognition</h3>
+                            <p>Detect faces and emotions in real-time</p>
+                        </div>
+                    </button>
+                    
+                    <button class="feature-btn object-btn" id="objectDetectionBtn">
+                        <div class="btn-icon">📦</div>
+                        <div class="btn-content">
+                            <h3>Object Detection</h3>
+                            <p>Identify and count objects instantly</p>
+                        </div>
+                    </button>
+
+                    <button class="feature-btn" id="gestureRecognitionBtn">
+                        <div class="btn-icon">✋</div>
+                        <div class="btn-content">
+                            <h3>Hand Gestures Recognition</h3>
+                            <p>Count raised fingers of your hand</p>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h4>Real-time Processing</h4>
+                        <p>Instant detection with smooth performance</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h4>High Accuracy</h4>
+                        <p>Precise detection using advanced AI models</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h4>Responsive Design</h4>
+                        <p>Works seamlessly on all devices</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Face Recognition Section -->
+        <section class="vision-section hidden" id="faceSection">
+            <div class="section-header">
+                <button class="back-btn" id="backFromFace">← Back to Home</button>
+                <h2>Face Recognition & Emotion Detection</h2>
+            </div>
+            
+            <div class="camera-container">
+                <video id="faceVideo" class="video-stream" autoplay muted playsinline></video>
+                <canvas id="faceCanvas" class="overlay-canvas"></canvas>
+            </div>
+            
+            <div class="controls">
+                <button id="startFaceCamera" class="control-btn start-btn">Start Camera</button>
+                <button id="stopFaceCamera" class="control-btn stop-btn">Stop Camera</button>
+                <div class="face-register">
+                    <input id="registerName" class="input" type="text" placeholder="Name e.g. Somya" aria-label="Name">
+                    <button id="registerFace" class="control-btn" style="background: linear-gradient(135deg,#22c55e,#16a34a); color:#fff;">Register Face</button>
+                </div>
+            </div>
+            
+            <div class="info-panel">
+                <div class="stat-card">
+                    <div class="stat-number" id="faceCount">0</div>
+                    <div class="stat-label">Faces Detected</div>
+                </div>
+                <div class="detection-log" id="faceLog">
+                    <h4>Detection Log:</h4>
+                    <div id="faceResults"></div>
+                </div>
+                <div class="detection-log" id="registeredFacesPanel">
+                    <h4>Registered Faces:</h4>
+                    <div id="registeredFaces"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Object Detection Section -->
+        <section class="vision-section hidden" id="objectSection">
+            <div class="section-header">
+                <button class="back-btn" id="backFromObject">← Back to Home</button>
+                <h2>Object Detection & Recognition</h2>
+            </div>
+            
+            <div class="camera-container">
+                <video id="objectVideo" class="video-stream" autoplay muted playsinline></video>
+                <canvas id="objectCanvas" class="overlay-canvas"></canvas>
+            </div>
+            <div class="controls">
+                <button id="startObjectCamera" class="control-btn start-btn">Start Camera</button>
+                <button id="stopObjectCamera" class="control-btn stop-btn">Stop Camera</button>
+            </div>
+            <div class="info-panel">
+                <div class="stat-card">
+                    <div class="stat-number" id="objectCount">0</div>
+                    <div class="stat-label">Objects Detected</div>
+                </div>
+                <div class="detection-log" id="objectLog">
+                    <h4>Detection Log:</h4>
+                    <div id="objectResults"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gesture Recognition Section -->
+        <section class="vision-section hidden" id="gestureSection">
+            <div class="section-header">
+                <button class="back-btn" id="backFromGesture">← Back to Home</button>
+                <h2>Hand Gestures Recognition</h2>
+            </div>
+            <div class="camera-container">
+                <video id="gestureVideo" class="video-stream" autoplay muted playsinline></video>
+                <canvas id="gestureCanvas" class="overlay-canvas"></canvas>
+            </div>
+            <div class="controls">
+                <button id="startGestureCamera" class="control-btn start-btn">Start Camera</button>
+                <button id="stopGestureCamera" class="control-btn stop-btn">Stop Camera</button>
+            </div>
+            <div class="info-panel">
+                <div class="stat-card">
+                    <div class="stat-number" id="fingerCount">0</div>
+                    <div class="stat-label">Fingers Raised</div>
+                </div>
+                <div class="detection-log" id="gestureLog">
+                    <h4>Detection Log:</h4>
+                    <div id="gestureResults"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay hidden" id="loadingOverlay">
+            <div class="loading-spinner"></div>
+            <p>Loading AI Models...</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <span>© <span id="year"></span> AI Vision</span>
+            <span class="dot">•</span>
+            <span>Built By Somya</span>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/faceRecognition.js"></script>
+    <script src="js/objectDetection.js"></script>
+    <script src="js/gestureRecognition.js"></script>
+</body>
+</html>

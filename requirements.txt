@@ -1,0 +1,12 @@
+# Essential Flask dependencies
+Flask==2.3.3
+Flask-CORS==4.0.0
+
+# Image processing (lighter versions)
+opencv-python
+Pillow
+numpy
+
+# HTTP and utilities
+requests
+python-dateutil
